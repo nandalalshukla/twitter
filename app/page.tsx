@@ -1,3 +1,4 @@
+"use client";
 import { BsTwitterX } from "react-icons/bs";
 import { GoHome, GoPeople } from "react-icons/go";
 import { FiSearch } from "react-icons/fi";
@@ -8,6 +9,7 @@ import { SiSaturn } from "react-icons/si";
 import { FaRegUser } from "react-icons/fa6";
 import { CiCircleMore } from "react-icons/ci";
 import Image from "next/image";
+import { GoogleLogin } from "@react-oauth/google";
 
 interface XSidebarButtons {
   title: string;
@@ -100,7 +102,9 @@ export default function Home() {
       </div>
 
       <div className="col-span-6 border-r-[1px] border-l-[1px] border-gray-700"></div>
-      <div className="col-span-3"></div>
+      <div className="col-span-3">
+        <GoogleLogin onSuccess={(cred)=>console.log(cred)}/>
+      </div>
     </div>
   );
 }
